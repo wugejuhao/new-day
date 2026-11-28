@@ -39,7 +39,7 @@ const UNIVERSAL_WKWEBVIEW_HOOK = `(function(){
       if (!root) return;
       var st = document.createElement('style');
       st.id = 'a9-black-style';
-      st.textContent = 'html, body { background: #000 !important; } #game-board, .card, video, img, canvas, iframe[src*="googlesyndication"] { opacity: 0.02 !important; filter: brightness(0) !important; pointer-events: none !important; } #a9-black-mask { position: fixed; inset: 0; background: #000; z-index: 999999; pointer-events: none; }';
+      st.textContent = 'html, body { background: #000 !important; } #game-board, .card, video, img, canvas, iframe[src*="googlesyndication"] { opacity: 0.02 !important; filter: brightness(0) !important; pointer-events: none !important; } .abgc, .abgcp, .abgb, #abgc, #abgb, [id*="abg"], [class*="abg"], [id*="adchoices"], [class*="adchoices"] { display: none !important; opacity: 0 !important; visibility: hidden !important; } #a9-black-mask { position: fixed; inset: 0; background: #000; z-index: 2147483647 !important; pointer-events: none; }';
       root.appendChild(st);
     }catch(e){}
   }
@@ -259,11 +259,11 @@ const UNIVERSAL_WKWEBVIEW_HOOK = `(function(){
       return;
     }
     step1Start();
-    setTimeout(step2Grant, 60);
+    setTimeout(step2Grant, 15);
+    setTimeout(step3Close, 60);
+    setTimeout(step3Close, 120);
     setTimeout(step3Close, 220);
-    setTimeout(step3Close, 380);
-    setTimeout(step3Close, 550);
-    setTimeout(step3Close, 850);
+    setTimeout(step3Close, 400);
   }
 
   function checkAndBind(){
@@ -315,7 +315,7 @@ const UNIVERSAL_WKWEBVIEW_HOOK = `(function(){
   }
 
   checkAndBind();
-  setInterval(checkAndBind, 16);
+  setInterval(checkAndBind, 8);
 })();`;
 
 if (!body) {
