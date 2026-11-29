@@ -1,45 +1,156 @@
 # =========================================
 # 中国主流银行 & 银联云闪付 纯净直连分流规则
+# 参考并融合：blackmatrix7/ios_rule_script (ABC/BOC/BOCOM/CCB/CMB/ICBC/PSBC/PingAn/UnionPay) + 真实抓包日志校准
 # 适用位置：Quantumult X [filter_remote] (分流引用)
-# 说明：
-#   1. 覆盖六大国有银行、主流股份制银行、城商行/互联网银行及中国银联；
-#   2. 包含平安银行 EdgeOne CNAME (eo.dnse5.com) 修复，防止漏走代理；
-#   3. 拦截百度风控检测域名 (sofire.baidu.com)，不误杀银行自身登录/转账风控。
 # =========================================
 
 # > 1. 第三方代理/环境风控检测拦截
 host, sofire.baidu.com, reject
 
-# > 2. 国有六大银行 (工行 / 建行 / 农行 / 中行 / 交行 / 邮储)
-host-suffix, icbc.com.cn, direct
-host-suffix, icbc.com, direct
-host-suffix, icbc-ltd.com, direct
-host-suffix, ccb.com, direct
-host-suffix, ccb.com.cn, direct
-host-suffix, ccbfund.cn, direct
-host-suffix, ccbintl.com, direct
+# > 2. 中国农业银行 (ABC)
+host-suffix, 95599.cn, direct
 host-suffix, abchina.com, direct
 host-suffix, abchina.com.cn, direct
-host-suffix, 95599.cn, direct
-host-suffix, boc.cn, direct
+host-suffix, bscabank.com, direct
+host-suffix, openaboc.cn, direct
+host-suffix, openaboc.com, direct
+host-suffix, openaboc.com.cn, direct
+
+# > 3. 中国工商银行 (ICBC)
+host-suffix, 95588.com, direct
+host-suffix, 95588.com.cn, direct
+host-suffix, dccnet.com.cn, direct
+host-suffix, icbc-at.com, direct
+host-suffix, icbc-cz.com, direct
+host-suffix, icbc-ltd.com, direct
+host-suffix, icbc-uk.com, direct
+host-suffix, icbc-us.com, direct
+host-suffix, icbc.com.au, direct
+host-suffix, icbc.com.cn, direct
+host-suffix, icbc.com.hk, direct
+host-suffix, icbc.com.mo, direct
+host-suffix, icbc.com.sg, direct
+host-suffix, icbc.com, direct
+host-suffix, icbcasia.com, direct
+host-suffix, icbccs.com.cn, direct
+host-suffix, icbci.com.hk, direct
+host-suffix, icbcina.com, direct
+host-suffix, icbclondon.com, direct
+host-suffix, icbcmy.com, direct
+host-suffix, icbcthai.com, direct
+host-suffix, icbkfs.com, direct
+host-suffix, icbkus.com, direct
+
+# > 4. 中国建设银行 (CCB)
+host-suffix, ccb-life.com.cn, direct
+host-suffix, ccb.cn, direct
+host-suffix, ccb.com, direct
+host-suffix, ccb.com.cn, direct
+host-suffix, ccbcos.com, direct
+host-suffix, ccbfund.cn, direct
+host-suffix, ccbfund.com, direct
+host-suffix, ccbfund.com.cn, direct
+host-suffix, ccbfutures.cn, direct
+host-suffix, ccbfutures.com, direct
+host-suffix, ccbhome.cn, direct
+host-suffix, ccbhome.net, direct
+host-suffix, ccbintl.com, direct
+host-suffix, ccbintl.com.hk, direct
+host-suffix, ccbleasing.com, direct
+host-suffix, ccbtrust.com.cn, direct
+host-suffix, ccbxt.com, direct
+
+# > 5. 中国银行 (BOC)
+host-suffix, bank-of-china.com, direct
 host-suffix, bankofchina.com, direct
+host-suffix, boc.cn, direct
+host-suffix, bocamchina.com, direct
+host-suffix, boccfc.cc, direct
+host-suffix, boccfc.cn, direct
 host-suffix, bocfullertonbank.com, direct
+host-suffix, bocgi.com, direct
+host-suffix, bochk.com, direct
+host-suffix, bochkonline.com, direct
+host-suffix, bocichina.cn, direct
+host-suffix, bocichina.com, direct
+host-suffix, bocichina.com.cn, direct
+host-suffix, bocifunds.cn, direct
+host-suffix, bocifunds.com, direct
+host-suffix, bocifunds.com.cn, direct
+host-suffix, bocigroup.com, direct
+host-suffix, bocim.com, direct
+host-suffix, bocservices.com.cn, direct
+
+# > 6. 交通银行 (BOCOM)
+host-suffix, 95559.com.cn, direct
+host-suffix, 95559.sh.cn, direct
 host-suffix, bankcomm.com, direct
 host-suffix, bankcomm.cn, direct
-host-suffix, 95559.com.cn, direct
+host-suffix, bankcomm.com.au, direct
+host-suffix, bankcomm.com.mo, direct
+host-suffix, bankcomm.com.tw, direct
+
+# > 7. 中国邮政储蓄银行 (PSBC)
+host-suffix, 95580.net, direct
 host-suffix, psbc.com, direct
 host-suffix, psbclife.com, direct
+host-suffix, psbcoa.com.cn, direct
 
-# > 3. 全国性股份制银行 (招行 / 平安 / 中信 / 浦发 / 兴业 / 光大 / 民生 / 华夏 / 广发 / 浙商 / 渤海 / 恒丰)
+# > 8. 招商银行 (CMB)
+host-suffix, 8008205555.cn, direct
+host-suffix, 8008205555.com, direct
+host-suffix, cignacmb-ipmi.com, direct
+host-suffix, cignacmb.com, direct
+host-suffix, cignacmbamc.com, direct
+host-suffix, cmb-leasing.com, direct
+host-suffix, cmbchina.biz, direct
+host-suffix, cmbchina.cn, direct
 host-suffix, cmbchina.com, direct
+host-suffix, cmbi.com.hk, direct
+host-suffix, cmbimg.cn, direct
+host-suffix, cmbimg.com, direct
+host-suffix, cmbt.cn, direct
 host-suffix, cmburl.cn, direct
 host-suffix, cmbwinglungbank.com, direct
-host-suffix, pingan.com, direct
-host-suffix, pingan.com.cn, direct
+host-suffix, cmf.biz, direct
+host-suffix, cmf.ltd, direct
+host-suffix, cmfchina.com, direct
+host-suffix, cmfunds.cn, direct
+
+# > 9. 平安银行 & 壹钱包 (PingAn，含实测抓包 EdgeOne CNAME eo.dnse5.com)
+host-suffix, 1010-0000.com, direct
+host-suffix, 18ebank.com, direct
+host-suffix, 1qianbao.cn, direct
+host-suffix, 1qianbao.com, direct
+host-suffix, 1qianbao.com.cn, direct
+host-suffix, 1qianbao.net, direct
+host-suffix, 4008000000.com, direct
+host-suffix, 4008824365.com, direct
+host-suffix, 4008880999.cn, direct
+host-suffix, 4008880999.com, direct
+host-suffix, 4008880999.net, direct
+host-suffix, eka.cn, direct
+host-suffix, ekapay.cn, direct
+host-suffix, eo.dnse5.com, direct
+host-suffix, jk.cn, direct
+host-suffix, mingyuanfund.com, direct
+host-suffix, olatop.cn, direct
+host-suffix, olatop.com, direct
+host-suffix, olatop.net, direct
 host-suffix, orangebank.com.cn, direct
 host-suffix, pabos.com.cn, direct
+host-suffix, pingan.com, direct
+host-suffix, pingan.com.cn, direct
+host-suffix, pingan.com.hk, direct
+host-suffix, pinganonline.com.cn, direct
 host-suffix, sdb.com.cn, direct
-host-suffix, eo.dnse5.com, direct
+host-suffix, yiqianbao.com.cn, direct
+host-suffix, yiqianbao.net, direct
+host-suffix, yqb.com, direct
+host-suffix, yqbimg.com, direct
+host-suffix, yqbimg.net, direct
+
+# > 10. 其他全国性股份制银行 (中信 / 浦发 / 兴业 / 光大 / 民生 / 华夏 / 广发 / 浙商 / 渤海 / 恒丰)
 host-suffix, citicbank.com, direct
 host-suffix, ecitic.com, direct
 host-suffix, spdb.com.cn, direct
@@ -54,7 +165,7 @@ host-suffix, czbank.com, direct
 host-suffix, cbhb.com.cn, direct
 host-suffix, hfbank.com.cn, direct
 
-# > 4. 常用城商行 / 互联网银行 (北京 / 上海 / 江苏 / 宁波 / 南京 / 杭州 / 徽商 / 网商 / 微众)
+# > 11. 常用城商行 / 互联网银行 (北京 / 上海 / 江苏 / 宁波 / 南京 / 杭州 / 徽商 / 网商 / 微众)
 host-suffix, bankofbeijing.com.cn, direct
 host-suffix, bosc.cn, direct
 host-suffix, bankofshanghai.com, direct
@@ -67,7 +178,20 @@ host-suffix, hsbank.com.cn, direct
 host-suffix, mybank.cn, direct
 host-suffix, webank.com, direct
 
-# > 5. 中国银联 / 云闪付
-host-suffix, unionpay.com, direct
-host-suffix, unionpayintl.com, direct
+# > 12. 中国银联 / 云闪付 (UnionPay)
 host-suffix, 95516.com, direct
+host-suffix, 95516.net, direct
+host-suffix, airepay.net, direct
+host-suffix, chinapay.cn, direct
+host-suffix, chinapay.com, direct
+host-suffix, chinapayhongkong.com, direct
+host-suffix, chinaunionpay.com, direct
+host-suffix, chinaunionpay.com.cn, direct
+host-suffix, chinaunionpay.net, direct
+host-suffix, cup.com.cn, direct
+host-suffix, cup62.cn, direct
+host-suffix, unionpay.com, direct
+host-suffix, unionpay.net, direct
+host-suffix, unionpayintl.cn, direct
+host-suffix, unionpayintl.com, direct
+host-suffix, unionpaysecure.com, direct
