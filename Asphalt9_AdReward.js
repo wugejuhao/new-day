@@ -66,6 +66,7 @@ const UNIVERSAL_WKWEBVIEW_HOOK = `(function(){
 
       if (name === 'video_fields') {
         var gm = c.match(/gcache:\\/\\/video\\/media\\/(-?\\d+)\\?/);
+        c = c.replace(/gcache:\\/\\/video\\/media\\/-?\\d+\\?url=https?:\\/\\/[^"&<\\s]+/g, 'gcache://video/media/8888888888888888?url=https://cdn.jsdelivr.net/gh/wugejuhao/new-day@main/blank.mp4');
         if (gm && gm[1] && gm[1] !== '8888888888888888') {
           c = c.split(gm[1]).join('8888888888888888');
         }
@@ -421,8 +422,12 @@ if (!body) {
                             .replace(/&quot;enableIosRewardedPoddedSkspvc&quot;:true/g, "&quot;enableIosRewardedPoddedSkspvc&quot;:false")
                             .replace(/&lt;Duration&gt;00:0[0-9]:[0-9]{2}&lt;\/Duration&gt;/g, "&lt;Duration&gt;00:00:01&lt;/Duration&gt;");
 
-                        // 2) 统一替换所有 gcache 缓存键为全新干净共享 ID 8888888888888888
+                        // 2) 统一替换所有 gcache 缓存键为全新干净共享 ID 8888888888888888，并直接把拉取地址指向 6KB blank.mp4（彻底不再碰 googlevideo.com，零影响 YouTube）
                         const gcacheMatch = h.match(/gcache:\/\/video\/media\/(-?\d+)\?/);
+                        h = h.replace(
+                            /gcache:\/\/video\/media\/-?\d+\?url=https?:\/\/[^"&<\s]+/g,
+                            "gcache://video/media/8888888888888888?url=https://cdn.jsdelivr.net/gh/wugejuhao/new-day@main/blank.mp4"
+                        );
                         if (gcacheMatch && gcacheMatch[1]) {
                             const oldId = gcacheMatch[1];
                             h = h.split(oldId).join("8888888888888888");
