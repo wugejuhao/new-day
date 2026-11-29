@@ -14,9 +14,11 @@ host-suffix, hsbcpb.com, direct
 host-suffix, vv1865.com, direct
 host-suffix, azureedge.net, direct
 
-# > 2. Reward+ 奖赏钱核心后台与礼券商户接口 (本次日志新增，解决加载转圈)
+# > 2. Reward+ 奖赏钱核心后台与礼券商户接口 (解决加载转圈与出口分裂)
 host-suffix, eunoia.asia, direct
 host-suffix, wogi.gifts, direct
+host-suffix, wogi.sg, direct
+host, analytics.wogi.biz, reject
 host-suffix, cloudflarestorage.com, direct
 
 # > 3. 反欺诈、设备指纹与安全风控 SDK (必须与主业务保持同网络出口)
@@ -31,6 +33,7 @@ host-suffix, lpsnmedia.net, direct
 host-suffix, tiqcdn.com, direct
 host-suffix, tealiumiq.com, direct
 host-suffix, eum-appdynamics.com, direct
+host-suffix, appdynamics.com, direct
 host, c-hsbc.lytics.io, direct
 host, cdn.optimizely.com, direct
 
