@@ -278,6 +278,25 @@ const UNIVERSAL_WKWEBVIEW_HOOK = `(function(){
 if (!body) {
     $done({});
 } else {
+    function rewriteAdHtml(h) {
+        h = h
+            .replace(/\[(?:30|40|60)000,null,null,null,/g, "[100,null,null,null,")
+            .replace(/\],(?:30|40|60)000,\[/g, "],100,[")
+            .replace(/,null,null,30,null,null,/g, ",null,null,0,null,null,")
+            .replace(/(&quot;|")(rewardGrantTimeInMs|timeToReward)(&quot;|"):30000/g, "$1$2$3:100")
+            .replace(/(&quot;|")enableSkipAdAtRewardGrantTime(&quot;|"):false/g, "$1enableSkipAdAtRewardGrantTime$2:true")
+            .replace(/(&quot;|")(?:enable_spa|enableIosRewardedPoddedSkspvc)(&quot;|"):true/g, function(s){ return s.replace("true", "false"); })
+            .replace(/&lt;Duration&gt;00:0\d:\d{2}&lt;\/Duration&gt;/g, "&lt;Duration&gt;00:00:01&lt;/Duration&gt;");
+
+        const gcacheMatch = h.match(/gcache:\/\/video\/media\/(-?\d+)\?/);
+        h = h.replace(/gcache:\/\/video\/media\/-?\d+\?url=https?:\/\/[^"&<\s]+/g, BLANK_GCACHE);
+        h = h.replace(/https?:\/\/[^"&<\s\]]+\.googlevideo\.com\/videoplayback[^"<\s\]]+/g, BLANK_MP4_URL);
+        if (gcacheMatch && gcacheMatch[1]) {
+            h = h.split(gcacheMatch[1]).join("8888888888888888");
+        }
+        return h.replace("<head>", "<head><script>" + UNIVERSAL_WKWEBVIEW_HOOK + "</script>");
+    }
+
     try {
         // 1. Gameloft 广告接口 (a314.gameloft.com/un/index.hhh)
         if (url.indexOf("a314.gameloft.com/un/index.hhh") !== -1) {
@@ -319,7 +338,7 @@ if (!body) {
             headers["Cache-Control"] = "no-store";
             $done({ headers, body });
         }
-        // 3. Google AdMob Type-2 竞价 (gbid_sdk) — 引擎 A
+        // 3A. Google AdMob Type-2 竞价 JSON (gbid_sdk) — 引擎 A1
         else if (url.indexOf("googleads.g.doubleclick.net/cads/fetch/gbid_sdk") !== -1) {
             let obj = JSON.parse(body);
             if (obj && Array.isArray(obj.ad_networks)) {
@@ -333,24 +352,7 @@ if (!body) {
                             h.indexOf("Reward granted") !== -1;
 
                         if (!isRewardedAd) continue;
-
-                        h = h
-                            .replace(/\[(?:30|40|60)000,null,null,null,/g, "[100,null,null,null,")
-                            .replace(/\],(?:30|40|60)000,\[/g, "],100,[")
-                            .replace(/,null,null,30,null,null,/g, ",null,null,0,null,null,")
-                            .replace(/(&quot;|")(rewardGrantTimeInMs|timeToReward)(&quot;|"):30000/g, "$1$2$3:100")
-                            .replace(/(&quot;|")enableSkipAdAtRewardGrantTime(&quot;|"):false/g, "$1enableSkipAdAtRewardGrantTime$2:true")
-                            .replace(/(&quot;|")(?:enable_spa|enableIosRewardedPoddedSkspvc)(&quot;|"):true/g, function(s){ return s.replace("true", "false"); })
-                            .replace(/&lt;Duration&gt;00:0\d:\d{2}&lt;\/Duration&gt;/g, "&lt;Duration&gt;00:00:01&lt;/Duration&gt;");
-
-                        const gcacheMatch = h.match(/gcache:\/\/video\/media\/(-?\d+)\?/);
-                        h = h.replace(/gcache:\/\/video\/media\/-?\d+\?url=https?:\/\/[^"&<\s]+/g, BLANK_GCACHE);
-                        h = h.replace(/https?:\/\/[^"&<\s\]]+\.googlevideo\.com\/videoplayback[^"<\s\]]+/g, BLANK_MP4_URL);
-                        if (gcacheMatch && gcacheMatch[1]) {
-                            h = h.split(gcacheMatch[1]).join("8888888888888888");
-                        }
-
-                        net.ad.ad_html = h.replace("<head>", "<head><script>" + UNIVERSAL_WKWEBVIEW_HOOK + "</script>");
+                        net.ad.ad_html = rewriteAdHtml(h);
                         filteredNetworks.push(net);
                     }
                 }
@@ -359,6 +361,19 @@ if (!body) {
             let headers = Object.assign({}, $response.headers || {});
             headers["Alt-Svc"] = "clear";
             $done({ headers, body: JSON.stringify(obj) });
+        }
+        // 3B. Google AdMob 原始 HTML 竞价 (/cads/fetch/gbid) — 引擎 A2
+        else if (url.indexOf("googleads.g.doubleclick.net/cads/fetch/gbid") !== -1) {
+            const isRewardedAd =
+                body.indexOf("rewarded_fields") !== -1 ||
+                body.indexOf("Reward granted") !== -1;
+            let headers = Object.assign({}, $response.headers || {});
+            headers["Alt-Svc"] = "clear";
+            if (!isRewardedAd) {
+                $done({ headers, body: "" });
+            } else {
+                $done({ headers, body: rewriteAdHtml(body) });
+            }
         } else {
             $done({});
         }
