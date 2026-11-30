@@ -14,12 +14,12 @@ host-suffix, hsbcpb.com, direct
 host-suffix, vv1865.com, direct
 host-suffix, azureedge.net, direct
 
-# > 2. Reward+ 奖赏钱核心后台 (香港 AWS 节点直连极快) & 礼券商户静态资源 (Cloudflare 节点直连易丢包导致排版错乱，走 World 代理加载)
+# > 2. Reward+ 奖赏钱核心后台与礼券商户接口 (必须与主业务保持同直连 IP 一致，走代理会被风控拦截打不开)
 host-suffix, eunoia.asia, direct
-host-suffix, wogi.gifts, World
-host-suffix, wogi.sg, World
+host-suffix, wogi.gifts, direct
+host-suffix, wogi.sg, direct
 host, analytics.wogi.biz, reject
-host-suffix, cloudflarestorage.com, World
+host-suffix, cloudflarestorage.com, direct
 
 # > 3. 反欺诈、设备指纹与安全风控 SDK (必须与主业务保持同网络出口)
 host-suffix, online-metrix.net, direct
