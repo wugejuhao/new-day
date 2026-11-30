@@ -226,11 +226,10 @@ const UNIVERSAL_WKWEBVIEW_HOOK = `(function(){
       return;
     }
     step1Start();
-    setTimeout(step2Grant, 15);
-    setTimeout(step3Close, 60);
-    setTimeout(step3Close, 120);
-    setTimeout(step3Close, 220);
-    setTimeout(step3Close, 400);
+    setTimeout(step2Grant, 30);
+    setTimeout(step3Close, 300);
+    setTimeout(step3Close, 480);
+    setTimeout(step3Close, 750);
   }
 
   function checkAndBind(){
