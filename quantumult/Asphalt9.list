@@ -1,0 +1,47 @@
+# =========================================
+# 狂野飙车 9 (Asphalt 9) 省电去遥测 & 防卡顿分流规则
+# 适用位置：Quantumult X [filter_remote] (分流引用)
+# 说明：
+#   Quantumult X 的重写引用 (.conf) 不会执行 host-* 分流规则，
+#   将本文件添加到「分流 -> 引用」后，即可在底层直接拦截 70+ 次/分钟的遥测上报，显著降低发热与耗电！
+# =========================================
+
+# > [核心省电] 拦截 Gameloft 高频遥测、AdQuality 截图上报、Anzu 赛道广告牌与 A9 专属 Sentry 报错
+host-wildcard, asphalt-*-ingestor.gold*.gameloft.com, reject
+host, etsv2.datalake.gameloft.com, reject
+host, etsv2.gameloft.org, reject
+host, etsv2.gameloft.com, reject
+host, cdn.gold.g4b.gameloft.com, reject
+host, o92387.ingest.sentry.io, reject
+host, a-adq.mediation.unity3d.com, reject
+host, i-adq.mediation.unity3d.com, reject
+host, o-adq.mediation.unity3d.com, reject
+host, ae.iads.unity3d.com, reject
+host-suffix, offerwall.unity3d.com, reject
+host-suffix, anzu.io, reject
+host-suffix, anzuinfra.com, reject
+host-suffix, anzu-us.com, reject
+
+# > [强制单走 AdMob 秒领通道] 屏蔽 AppLovin 与 Pangle/穿山甲（如用 Mode 1 纯去广告版可删掉此段）
+host-suffix, applovin.com, reject
+host-suffix, applvn.com, reject
+host-suffix, axon.ai, reject
+host-suffix, tiktokpangle.us, reject
+host-suffix, tiktokpangle-b.us, reject
+host-suffix, tiktokpangle-cdn-us.com, reject
+host-suffix, pangle.io, reject
+host-suffix, pangle-b.io, reject
+host-suffix, i18n-pglstatp.com, reject
+
+# > 放行游戏核心鉴权、Game Center、联机测速、Unity 聚合器、AdMob 与 blank.mp4 CDN
+host-keyword, agones-udp-ping, World
+host, gdid.datalake.gameloft.com, World
+host, sink.gameloft.com, World
+host, eve.gameloft.com, World
+host-suffix, gameloft.com, World
+host-suffix, gc.apple.com, World
+host-suffix, mediation.unity3d.com, World
+host-suffix, iads.unity3d.com, World
+host-suffix, googlesyndication.com, World
+host-suffix, doubleclick.net, World
+host, cdn.jsdelivr.net, World

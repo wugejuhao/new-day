@@ -12,7 +12,8 @@
 const url = $request.url;
 let body = $response.body;
 
-const BLANK_GCACHE = "gcache://video/media/8888888888888888?url=https://cdn.jsdelivr.net/gh/wugejuhao/new-day@main/quantumult/blank.mp4";
+const BLANK_MP4_URL = "https://cdn.jsdelivr.net/gh/wugejuhao/new-day@main/quantumult/blank.mp4";
+const BLANK_GCACHE = "gcache://video/media/8888888888888888?url=" + BLANK_MP4_URL;
 
 // 通用 WKWebView 注入内核（同时支持 <head> 内联注入 & pagead2 外部 JS 头部注入）
 const UNIVERSAL_WKWEBVIEW_HOOK = `(function(){
@@ -61,6 +62,7 @@ const UNIVERSAL_WKWEBVIEW_HOOK = `(function(){
       if (name === 'video_fields') {
         var gm = c.match(/gcache:\\/\\/video\\/media\\/(-?\\d+)\\?/);
         c = c.replace(/gcache:\\/\\/video\\/media\\/-?\\d+\\?url=https?:\\/\\/[^"&<\\s]+/g, '${BLANK_GCACHE}');
+        c = c.replace(/https?:\\/\\/[^"&<\\s\\]]+\\.googlevideo\\.com\\/videoplayback[^"<\\s\\]]+/g, '${BLANK_MP4_URL}');
         if (gm && gm[1] && gm[1] !== '8888888888888888') {
           c = c.split(gm[1]).join('8888888888888888');
         }
@@ -344,6 +346,7 @@ if (!body) {
 
                         const gcacheMatch = h.match(/gcache:\/\/video\/media\/(-?\d+)\?/);
                         h = h.replace(/gcache:\/\/video\/media\/-?\d+\?url=https?:\/\/[^"&<\s]+/g, BLANK_GCACHE);
+                        h = h.replace(/https?:\/\/[^"&<\s\]]+\.googlevideo\.com\/videoplayback[^"<\s\]]+/g, BLANK_MP4_URL);
                         if (gcacheMatch && gcacheMatch[1]) {
                             h = h.split(gcacheMatch[1]).join("8888888888888888");
                         }
