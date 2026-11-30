@@ -36,7 +36,3 @@ host-suffix, eum-appdynamics.com, direct
 host-suffix, appdynamics.com, direct
 host, c-hsbc.lytics.io, direct
 host, cdn.optimizely.com, direct
-
-# > 5. 解决国内直连超时 4 秒的优惠活动页面 (放在 host-keyword, hsbc 之前！)
-# 注意：请将下方第一行的 World 替换为你自己的香港或低延迟代理策略组名称
-host, www.redhotoffers.hsbc.com.hk, World
