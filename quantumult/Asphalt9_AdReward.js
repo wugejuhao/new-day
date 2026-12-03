@@ -27,6 +27,18 @@ const UNIVERSAL_WKWEBVIEW_HOOK = `(function(){
   var styleInjected = false;
   var pollTimer = null;
 
+  // 0) 彻底静音一切 <video>/<audio>，禁止倍速播放，消除 "吃" 的一声爆音/电流声
+  try{
+    if (window.HTMLMediaElement && HTMLMediaElement.prototype && !HTMLMediaElement.prototype.__a9Muted) {
+      HTMLMediaElement.prototype.__a9Muted = true;
+      var origPlay = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function(){
+        try{ this.muted = true; this.volume = 0; }catch(e){}
+        return origPlay.apply(this, arguments);
+      };
+    }
+  }catch(e){}
+
   function injectBlackStyle(){
     if (styleInjected) return;
     try{
@@ -199,14 +211,15 @@ const UNIVERSAL_WKWEBVIEW_HOOK = `(function(){
   function step3Close(){
     blockStorePopups();
     try{
+      if(window.oneAfmaInstance && window.oneAfmaInstance.visibilityState === false) return;
       var rcc = window.mys && window.mys.addon && window.mys.addon.getRewardedCountdownClose && window.mys.addon.getRewardedCountdownClose();
       if(rcc){
         if(rcc.grantReward && (!rcc.isRewardGranted || !rcc.isRewardGranted())) rcc.grantReward("time_update");
-        if(rcc.close) rcc.close();
+        if(rcc.close){ rcc.close(); return; }
       }
       var sc = window.mys && window.mys.addon && window.mys.addon.close;
-      if(sc && sc.close) sc.close();
-      if(window.oneAfmaInstance && window.oneAfmaInstance.close) window.oneAfmaInstance.close();
+      if(sc && sc.close){ sc.close(); return; }
+      if(window.oneAfmaInstance && window.oneAfmaInstance.close){ window.oneAfmaInstance.close(); return; }
       sendAfmaMsg("customClose", {custom_close: 0});
       sendAfmaMsg("close", {});
     }catch(e){}
@@ -221,15 +234,13 @@ const UNIVERSAL_WKWEBVIEW_HOOK = `(function(){
     ensureBlackMask();
     if (document.readyState !== 'loading' && !isDomRewardedAd()) {
       step3Close();
-      setTimeout(step3Close, 50);
-      setTimeout(step3Close, 150);
+      setTimeout(step3Close, 180);
       return;
     }
     step1Start();
     setTimeout(step2Grant, 30);
     setTimeout(step3Close, 300);
-    setTimeout(step3Close, 480);
-    setTimeout(step3Close, 750);
+    setTimeout(step3Close, 620);
   }
 
   function checkAndBind(){
@@ -248,10 +259,7 @@ const UNIVERSAL_WKWEBVIEW_HOOK = `(function(){
       var vids = document.getElementsByTagName('video');
       for(var i=0;i<vids.length;i++){
         vids[i].muted = true;
-        vids[i].playbackRate = 16.0;
-        if(vids[i].duration && vids[i].currentTime < vids[i].duration - 0.05){
-          vids[i].currentTime = vids[i].duration - 0.02;
-        }
+        vids[i].volume = 0;
       }
     }catch(e){}
     try{
