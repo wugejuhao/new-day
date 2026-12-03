@@ -280,7 +280,7 @@ const UNIVERSAL_WKWEBVIEW_HOOK = `(function(){
   }
 
   checkAndBind();
-  pollTimer = setInterval(checkAndBind, 16);
+  pollTimer = setInterval(checkAndBind, 120);
 })();`;
 
 if (!body) {
