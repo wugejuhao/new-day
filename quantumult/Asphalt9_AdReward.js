@@ -26,6 +26,7 @@ const UNIVERSAL_WKWEBVIEW_HOOK = `(function(){
   var nonRewardedCanceled = false;
   var styleInjected = false;
   var pollTimer = null;
+  var metaObs = null;
 
   // 0) 彻底静音一切 <video>/<audio>，禁止倍速播放，消除 "吃" 的一声爆音/电流声
   try{
@@ -106,7 +107,7 @@ const UNIVERSAL_WKWEBVIEW_HOOK = `(function(){
     patchAllMetas();
     injectBlackStyle();
     if (window.MutationObserver && document.documentElement) {
-      new MutationObserver(function(mutations){
+      metaObs = new MutationObserver(function(mutations){
         for (var i = 0; i < mutations.length; i++) {
           var added = mutations[i].addedNodes;
           for (var j = 0; j < added.length; j++) {
@@ -120,10 +121,14 @@ const UNIVERSAL_WKWEBVIEW_HOOK = `(function(){
             }
           }
         }
-      }).observe(document.documentElement, { childList: true, subtree: true });
+      });
+      metaObs.observe(document.documentElement, { childList: true, subtree: true });
     }
     document.addEventListener('readystatechange', patchAllMetas, true);
-    document.addEventListener('DOMContentLoaded', patchAllMetas, true);
+    document.addEventListener('DOMContentLoaded', function(){
+      patchAllMetas();
+      if (metaObs) { try{ metaObs.disconnect(); metaObs = null; }catch(e){} }
+    }, true);
   }catch(e){}
 
   function blockStorePopups(){
